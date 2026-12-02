@@ -6,18 +6,21 @@
 <title>Cristal que se disuelve · Exposición</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#0b1321; --fg:#eef2f8; --muted:#8c99a8; --line:#233046; --soft:#111c2e;
-  --accent:#5cc7ed; --water:#5cc7ed; --accent-soft:#13283a; --tip:#2a2414; --orange:#f27389; --yel:#f5c45c; --green:#73d999; --grey:#8c99a8;
-  --bad:#ff7a7a;
+  color-scheme:light;
+  --bg:#ebe0cb; --fg:#2a2331; --muted:#5f5464; --line:rgba(42,35,49,.22); --soft:#f4ecdc;
+  --accent:#1f43bd; --water:#5b84a8; --accent-soft:rgba(31,67,189,.08); --tip:rgba(154,106,31,.12); --orange:#a8322b; --yel:#9a6a1f; --green:#38761d; --grey:#8a7f88;
+  --bad:#a8322b;
+  --display:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sc:"IM Fell English SC","IM Fell English",Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
 }
 *{box-sizing:border-box}
 html,body{font-variant-numeric:tabular-nums;height:100%;margin:0}
-body{background:radial-gradient(ellipse at 50% 45%,rgba(31,51,82,.55),rgba(0,0,0,0) 70%),linear-gradient(180deg,#0b1321,#060b16);background-attachment:fixed;background-color:#0b1321;color:var(--fg);font-family:'Times New Roman',Tinos,Times,serif;font-size:clamp(15px,1.55vw,21px);line-height:1.5;overflow:hidden}
-h1,h2{font-family:'Times New Roman',Tinos,Times,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+body{background:radial-gradient(120% 90% at 0% 0%,#ef9f74 0%,transparent 42%),radial-gradient(110% 90% at 100% 100%,#ef9f74 0%,transparent 40%),radial-gradient(80% 70% at 100% 0%,#f4c7a0 0%,transparent 45%),radial-gradient(70% 60% at 50% 45%,#f4ecdc 0%,transparent 75%),#ebe0cb;background-attachment:fixed;color:var(--fg);font-family:var(--body);font-size:clamp(15px,1.55vw,21px);line-height:1.5;overflow:hidden}
+h1,h2{font-family:var(--body);font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.9rem,4.4vw,3.5rem);letter-spacing:-.01em}
 h2{font-size:clamp(1.5rem,3vw,2.3rem)}
 p{margin:0}
@@ -39,14 +42,14 @@ button.chip{cursor:pointer}
 .lead{color:var(--muted);font-size:1.08em;max-width:46ch}
 .rv{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
-.formula{font-family:'Times New Roman',Tinos,Times,serif;font-size:1.12em;text-align:center;padding:.6em .7em;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.formula{font-family:var(--body);font-size:1.12em;text-align:center;padding:.6em .7em;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;font-size:.92em}
 .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em .05em}
 .fr>span:last-child{padding:.05em .3em 0}
 .ov{border-top:1.5px solid currentColor;padding-top:1px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .cp{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:.8em;color:var(--muted)}
-.cp b{display:block;color:var(--fg);font-family:'Times New Roman',Tinos,Times,serif;font-size:1.1em;font-weight:500}
+.cp b{display:block;color:var(--fg);font-family:var(--body);font-size:1.1em;font-weight:500}
 .cp.o{border-left-color:var(--orange)} .cp.g{border-left-color:var(--grey)}
 .qs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .qs li{display:flex;gap:10px;align-items:baseline}
@@ -56,21 +59,21 @@ button.chip{cursor:pointer}
 .cv canvas{width:100%;height:100%;display:block}
 .ctrl{display:flex;flex-direction:column;gap:4px;font-size:.85em;color:var(--muted);padding:6px 8px;border-radius:10px;border:1px solid transparent;transition:border-color .3s,background .3s}
 .ctrl.act{border-color:var(--accent);background:var(--accent-soft)}
-.ctrl b{color:var(--fg);font-family:'Times New Roman',Tinos,Times,serif;font-weight:500}
+.ctrl b{color:var(--fg);font-family:var(--body);font-weight:500}
 input[type=range]{width:100%;accent-color:var(--accent);pointer-events:none}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .pb{font:inherit;font-size:.85em;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:5px 14px;border-radius:999px;font-weight:500;transition:all .25s;pointer-events:none}
-.pb.press{background:var(--accent);color:#0b1321;transform:scale(1.07);box-shadow:0 0 0 4px rgba(92,199,237,.22)}
-.live2{font-family:'Times New Roman',Tinos,Times,serif;font-size:.76em;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.pb.press{background:var(--accent);color:#f4ecdc;transform:scale(1.07);box-shadow:0 0 0 4px rgba(31,67,189,.22)}
+.live2{font-family:var(--body);font-size:.76em;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
 .bars{display:flex;flex-direction:column;gap:6px}
 .bar{display:grid;grid-template-columns:96px 1fr 108px;gap:8px;align-items:center;font-size:.82em}
 .bar .tr{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .bar .fl{height:100%;border-radius:999px}
-.bar .v{text-align:right;font-family:'Times New Roman',Tinos,Times,serif;white-space:nowrap}
+.bar .v{text-align:right;font-family:var(--body);white-space:nowrap}
 svg{display:block;width:100%;height:auto;max-width:100%}
 .fig{max-height:30vh;width:auto;margin:0 auto}
 .figw{max-height:36vh;width:100%;margin:0 auto}
-.caption{font-family:'Times New Roman',Tinos,Times,serif;font-size:1.15em;min-height:2.4em}
+.caption{font-family:var(--body);font-size:1.15em;min-height:2.4em}
 .steps{display:flex;flex-direction:column;gap:6px;max-width:1100px;margin:0 auto}
 .st{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:12px;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .4s,background .4s,opacity .5s,transform .5s}
 .st.cur{border-color:var(--accent);background:var(--accent-soft)}
@@ -78,34 +81,34 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .st>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.3fr);gap:12px;align-items:center;min-width:0}
 .st h3{margin:0;font-size:.8em;color:var(--muted);font-weight:500}
 @media (max-width:860px),(orientation:portrait){.st>div{grid-template-columns:minmax(0,1fr);gap:2px}}
-.st .f{font-family:'Times New Roman',Tinos,Times,serif;font-size:.98em;overflow-x:auto;white-space:nowrap}
+.st .f{font-family:var(--body);font-size:.98em;overflow-x:auto;white-space:nowrap}
 .st.fin .f{color:var(--orange);font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:.9em}
 td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
 th{font-weight:500;color:var(--muted)}
-td.n{font-family:'Times New Roman',Tinos,Times,serif;text-align:right;font-variant-numeric:tabular-nums}
-.inp{font-family:'Times New Roman',Tinos,Times,serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.95em}
-.big{font-family:'Times New Roman',Tinos,Times,serif;font-size:2.4em;color:var(--yel);font-weight:700;line-height:1.1}
+td.n{font-family:var(--body);text-align:right;font-variant-numeric:tabular-nums}
+.inp{font-family:var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.95em}
+.big{font-family:var(--body);font-size:2.4em;color:var(--yel);font-weight:700;line-height:1.1}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.card b{font-family:'Times New Roman',Tinos,Times,serif;font-size:1.15em}
+.card b{font-family:var(--body);font-size:1.15em}
 .qrcard{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:clamp(14px,2vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--bg);max-width:380px;margin:0 auto}
 .qrcard #qr{background:#fff;padding:8px;border-radius:10px;line-height:0}
 .qrcard svg{width:min(60vw,280px,34vh);height:auto}
-.qrcard code{font-family:'Times New Roman',Tinos,Times,serif;font-size:.62em;color:var(--muted);word-break:break-all}
+.qrcard code{font-family:var(--body);font-size:.62em;color:var(--muted);word-break:break-all}
 .vid{display:flex;flex-direction:column;align-items:center;gap:12px}
-.vid video{height:min(70vh,calc(100vh - 220px));max-width:100%;border-radius:12px;background:#060b16;aspect-ratio:9/16}
+.vid video{height:min(70vh,calc(100vh - 220px));max-width:100%;border-radius:12px;background:#2a2331;aspect-ratio:9/16}
 .bottom{flex:none;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 #pbar{height:4px;background:var(--line)} #pfill{height:100%;width:0;background:var(--accent)}
 #ctl{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
 #ctl button{font:inherit;font-size:.85em;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 16px;cursor:pointer}
-#ctl button.go{background:var(--accent);border-color:var(--accent);color:#0b1321;font-weight:700;animation:glow 1.6s infinite}
-@keyframes glow{50%{box-shadow:0 0 0 7px rgba(92,199,237,.2)}}
+#ctl button.go{background:var(--accent);border-color:var(--accent);color:#f4ecdc;font-weight:700;animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(31,67,189,.2)}}
 body[data-mode=viewer] #ctl{display:none}
 body[data-mode=viewer] #ctl.show{display:flex}
 #wait{position:absolute;inset:0;z-index:5;background:var(--bg);display:none;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:24px}
 #wait.on{display:flex}
-#wait button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#0b1321;padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+#wait button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#f4ecdc;padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer}
 .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rv,.st{transition:none}.spin,.live .dot,#ctl button.go{animation:none}}
@@ -118,9 +121,35 @@ body[data-mode=viewer] #ctl.show{display:flex}
 .figbox .fl{font-weight:700;font-size:.9em}.figbox .ft{font-style:italic;font-size:.9em}.figbox .fc{font-size:.7em;color:var(--muted);line-height:1.4}
 .refs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.8em}
 .refs li{padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}
-.flag{background:#2a2414;border-radius:4px;padding:0 4px;font-family:'Times New Roman',Tinos,Times,serif;font-size:.85em}
+.flag{background:rgba(154,106,31,.15);border-radius:4px;padding:0 4px;font-family:var(--body);font-size:.85em}
 .draft{font-size:.72em;background:var(--soft);border:1px dashed var(--grey);border-radius:8px;padding:6px 10px;color:var(--muted)}
 @media (orientation:portrait){.cvw{max-width:100%}}
+
+/* tono de libro antiguo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#stage{box-shadow:inset 0 0 120px rgba(120,60,20,.16)}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:0}
+h1{font-size:clamp(2.1rem,5vw,4rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
+.kicker{font-family:var(--body);font-variant:small-caps;text-transform:none!important;letter-spacing:.1em;font-weight:600;font-size:.92em}
+.brand{font-family:var(--body);font-variant:small-caps;text-transform:none;letter-spacing:.1em;font-weight:600}
+.top,.bottom{background:rgba(226,211,184,.75)}
+.formula,.cvw,.cv,.figbox,.qrcard,.live2,.inp{box-shadow:0 2px 0 rgba(42,35,49,.08)}
+.cv,.cvw{background:#f4ecdc}
+.formula{font-family:var(--body)}
+.tip{border-radius:2px}
+.pnum{font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(4rem,9vw,7.5rem);line-height:.85;color:var(--yel)}
+.paso .lead{color:var(--fg);font-size:1.15em;max-width:40ch;line-height:1.5}
+.eqs{gap:clamp(10px,1.4vw,16px)}
+.eq{font-family:var(--body);font-size:clamp(1.05rem,1.9vw,1.5rem);background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:.55em .9em;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 0 rgba(42,35,49,.08)}
+.eq.res{border:1.5px solid var(--orange);border-left:6px solid var(--orange);color:var(--orange);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.75rem)}
+.eq .fr{font-size:.9em}
+#ctl button{border-color:var(--fg)}
+@media (max-width:860px),(orientation:portrait){.pnum{font-size:3.2rem}}
+.m{font-family:var(--body);font-size:.8em;white-space:nowrap}
+.paso .grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+@media (max-width:860px),(orientation:portrait){.paso .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-mode="viewer">
@@ -168,13 +197,13 @@ body[data-mode=viewer] #ctl.show{display:flex}
       </div>
       <div class="col">
         <svg viewBox="0 0 400 250" class="rv fig" data-at="1" role="img" aria-label="Elipse con semiejes a y b que gira alrededor del eje y">
-          <ellipse cx="200" cy="130" rx="150" ry="40" fill="rgba(92,199,237,.10)" stroke="#f27389" stroke-width="4"/>
-          <line x1="200" y1="20" x2="200" y2="240" stroke="#8c99a8" stroke-width="1.6" stroke-dasharray="6 5"/>
-          <line x1="30" y1="130" x2="380" y2="130" stroke="#8c99a8" stroke-width="1.4"/>
-          <text x="208" y="30" font-size="13" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">eje de giro (y)</text>
-          <text x="270" y="152" font-size="14" fill="#eef2f8" font-family="Times New Roman, Tinos, Times, serif">a = 100 µm</text>
-          <text x="206" y="104" font-size="14" fill="#eef2f8" font-family="Times New Roman, Tinos, Times, serif">b = 25 µm</text>
-          <text x="40" y="190" font-size="13" fill="#f27389" font-family="Times New Roman, Tinos, Times, serif" font-weight="700">curva a girar</text>
+          <ellipse cx="200" cy="130" rx="150" ry="40" fill="rgba(31,67,189,.10)" stroke="#a8322b" stroke-width="4"/>
+          <line x1="200" y1="20" x2="200" y2="240" stroke="#5f5464" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <line x1="30" y1="130" x2="380" y2="130" stroke="#5f5464" stroke-width="1.4"/>
+          <text x="208" y="30" font-size="13" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">eje de giro (y)</text>
+          <text x="270" y="152" font-size="14" fill="#2a2331" font-family="Source Serif 4, Georgia, serif">a = 100 µm</text>
+          <text x="206" y="104" font-size="14" fill="#2a2331" font-family="Source Serif 4, Georgia, serif">b = 25 µm</text>
+          <text x="40" y="190" font-size="13" fill="#a8322b" font-family="Source Serif 4, Georgia, serif" font-weight="700">curva a girar</text>
         </svg>
         <ul class="qs">
           <li class="rv" data-at="13"><i>a)</i><span>Calcula el área S de la superficie.</span></li>
@@ -187,7 +216,7 @@ body[data-mode=viewer] #ctl.show{display:flex}
     </div></section>
 
     <!-- 3 NACE EL CRISTAL -->
-    <section class="slide"><div class="grid">
+    <section class="slide" data-r="r3"><div class="grid">
       <div class="cv"><canvas id="cv1" aria-label="Esferoide generado al girar una elipse"></canvas></div>
       <div class="col">
         <div class="kicker">Cómo nace el cristal</div>
@@ -205,7 +234,7 @@ body[data-mode=viewer] #ctl.show{display:flex}
     </div></section>
 
     <!-- 4 ANILLOS -->
-    <section class="slide"><div class="grid">
+    <section class="slide" data-r="r4"><div class="grid">
       <div class="cv"><canvas id="cv2" aria-label="Esferoide aproximado con anillos"></canvas></div>
       <div class="col">
         <div class="kicker">La integral es una suma de anillos</div>
@@ -222,22 +251,6 @@ body[data-mode=viewer] #ctl.show{display:flex}
       </div>
     </div></section>
 
-    <!-- 5 SOLUCIÓN -->
-    <section class="slide">
-      <div class="kicker" style="max-width:1100px;margin:0 auto 8px">La solución, paso a paso</div>
-      <div class="steps" id="steps5">
-        <div class="st" data-at="1"><span class="n">1</span><div><h3>Despejar x = g(y) y derivar</h3><div class="f">g = <span class="fr"><span>a</span><span>b</span></span>√(b² − y²) , &nbsp; g·g′ = −<span class="fr"><span>a²y</span><span>b²</span></span></div></div></div>
-        <div class="st" data-at="4.3"><span class="n">2</span><div><h3>Plantear la integral</h3><div class="f">S = 2π ∫<sub>−b</sub><sup>b</sup> g √(1 + g′²) dy = 4π ∫<sub>0</sub><sup>b</sup> g √(1 + g′²) dy</div></div></div>
-        <div class="st" data-at="7.6"><span class="n">3</span><div><h3>El truco de la raíz</h3><div class="f">g√(1 + g′²) = a√(1 + k²y²) , k = <span class="fr"><span>c</span><span>b²</span></span> , c = √(a² − b²)</div></div></div>
-        <div class="st" data-at="10.9"><span class="n">4</span><div><h3>Sustitución u = tanθ (por partes)</h3><div class="f">∫√(1 + u²) du = <span class="fr"><span>u</span><span>2</span></span>√(1 + u²) + <span class="fr"><span>1</span><span>2</span></span> ln(u + √(1 + u²))</div></div></div>
-        <div class="st" data-at="14.2"><span class="n">5</span><div><h3>Resultado general (a)</h3><div class="f">S = 2πa² + <span class="fr"><span>2π a b²</span><span>c</span></span> ln<span style="font-size:1.2em">(</span><span class="fr"><span>a + c</span><span>b</span></span><span style="font-size:1.2em">)</span></div></div></div>
-        <div class="st fin" data-at="17.5"><span class="n">6</span><div><h3>Con los números</h3><div class="f">S = 62 832 + 8 369 ≈ 71 201 µm²</div></div></div>
-        <div class="st" data-at="20.8"><span class="n">7</span><div><h3>Volumen y masa (b)</h3><div class="f">V = (4/3)π a² b ≈ 1.047×10⁶ µm³ → masa ≈ 1.36 µg</div></div></div>
-        <div class="st fin" data-at="24.1"><span class="n">8</span><div><h3>Velocidad inicial (c)</h3><div class="f">dm/dt = D·S·Cs / h ≈ 5.9×10⁻¹³ kg/s ≈ 0.59 ng/s</div></div></div>
-        <div class="st fin" data-at="27.4"><span class="n">9</span><div><h3>Esfera del mismo volumen (d)</h3><div class="f">r₀ = (a²b)<sup>1/3</sup> = 63.0 µm → S/S<sub>esfera</sub> ≈ 1.43</div></div></div>
-      </div>
-    </section>
-
     <!-- 6 NOYES-WHITNEY / FIGURA 1 -->
     <section class="slide"><div class="grid">
       <div class="col">
@@ -245,23 +258,23 @@ body[data-mode=viewer] #ctl.show{display:flex}
           <div class="fl">Figura 1</div>
           <div class="ft">Modelo de la capa de difusión alrededor de un sólido que se disuelve</div>
           <svg viewBox="0 0 640 260" class="figw" role="img" aria-label="Capa de difusión: concentración Cs en la superficie del sólido que baja linealmente hasta Cb al final de la capa de espesor h">
-            <rect x="150" y="40" width="150" height="190" fill="#13283a"/>
-            <rect x="300" y="40" width="320" height="190" fill="#0b1321" stroke="#233046"/>
-            <rect x="40" y="40" width="110" height="190" rx="6" fill="#2b3442" stroke="#8c99a8"/>
-            <text x="95" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#eef2f8" font-family="Times New Roman, Tinos, Times, serif">Sólido</text>
-            <text x="95" y="150" text-anchor="middle" font-size="14" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">(cristal)</text>
-            <line x1="150" y1="40" x2="150" y2="230" stroke="#8c99a8" stroke-width="2"/>
-            <line x1="300" y1="40" x2="300" y2="230" stroke="#5cc7ed" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <g class="rv" data-at="2"><line x1="150" y1="20" x2="300" y2="20" stroke="#eef2f8" stroke-width="1.5"/><line x1="150" y1="14" x2="150" y2="26" stroke="#eef2f8" stroke-width="1.5"/><line x1="300" y1="14" x2="300" y2="26" stroke="#eef2f8" stroke-width="1.5"/><text x="225" y="13" text-anchor="middle" font-size="16" font-weight="700" fill="#eef2f8" font-family="Times New Roman, Tinos, Times, serif">h</text></g>
-            <text x="225" y="62" text-anchor="middle" font-size="15" fill="#5cc7ed" font-weight="700" font-family="Times New Roman, Tinos, Times, serif">capa de difusión</text>
-            <text x="460" y="62" text-anchor="middle" font-size="15" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">seno del líquido (agitado)</text>
-            <g class="rv" data-at="3.5"><line x1="150" y1="95" x2="620" y2="95" stroke="#f5c45c" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><line x1="150" y1="190" x2="620" y2="190" stroke="#73d999" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/>
-              <polyline points="150,95 300,190 620,190" fill="none" stroke="#eef2f8" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="150" cy="95" r="5" fill="#f5c45c"/><circle cx="300" cy="190" r="5" fill="#73d999"/>
-              <text x="158" y="86" font-size="16" font-weight="700" fill="#f5c45c" font-family="Times New Roman, Tinos, Times, serif">Cs</text>
-              <text x="540" y="180" font-size="16" font-weight="700" fill="#73d999" font-family="Times New Roman, Tinos, Times, serif">Cb</text></g>
-            <g class="rv" data-at="5.5"><circle cx="165" cy="130" r="3" fill="#5cc7ed"/><circle cx="185" cy="160" r="3" fill="#5cc7ed"/><circle cx="175" cy="200" r="3" fill="#5cc7ed"/><circle cx="210" cy="145" r="3" fill="#5cc7ed"/><circle cx="240" cy="205" r="3" fill="#5cc7ed"/><circle cx="270" cy="215" r="3" fill="#5cc7ed"/><circle cx="360" cy="150" r="3" fill="#5cc7ed"/><circle cx="430" cy="120" r="3" fill="#5cc7ed"/><circle cx="480" cy="205" r="3" fill="#5cc7ed"/><circle cx="560" cy="140" r="3" fill="#5cc7ed"/><circle cx="580" cy="210" r="3" fill="#5cc7ed"/>
-              <line x1="170" y1="244" x2="610" y2="244" stroke="#73d999" stroke-width="2"/><polygon points="610,244 600,239 600,249" fill="#73d999"/><text x="390" y="258" text-anchor="middle" font-size="13" fill="#73d999" font-family="Times New Roman, Tinos, Times, serif">las moléculas viajan hacia donde hay menos (difusión)</text></g>
+            <rect x="150" y="40" width="150" height="190" fill="#dbe3e6"/>
+            <rect x="300" y="40" width="320" height="190" fill="#f4ecdc" stroke="rgba(42,35,49,.22)"/>
+            <rect x="40" y="40" width="110" height="190" rx="6" fill="#d6c8ac" stroke="#5f5464"/>
+            <text x="95" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#2a2331" font-family="Source Serif 4, Georgia, serif">Sólido</text>
+            <text x="95" y="150" text-anchor="middle" font-size="14" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">(cristal)</text>
+            <line x1="150" y1="40" x2="150" y2="230" stroke="#5f5464" stroke-width="2"/>
+            <line x1="300" y1="40" x2="300" y2="230" stroke="#1f43bd" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <g class="rv" data-at="2"><line x1="150" y1="20" x2="300" y2="20" stroke="#2a2331" stroke-width="1.5"/><line x1="150" y1="14" x2="150" y2="26" stroke="#2a2331" stroke-width="1.5"/><line x1="300" y1="14" x2="300" y2="26" stroke="#2a2331" stroke-width="1.5"/><text x="225" y="13" text-anchor="middle" font-size="16" font-weight="700" fill="#2a2331" font-family="Source Serif 4, Georgia, serif">h</text></g>
+            <text x="225" y="62" text-anchor="middle" font-size="15" fill="#1f43bd" font-weight="700" font-family="Source Serif 4, Georgia, serif">capa de difusión</text>
+            <text x="460" y="62" text-anchor="middle" font-size="15" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">seno del líquido (agitado)</text>
+            <g class="rv" data-at="3.5"><line x1="150" y1="95" x2="620" y2="95" stroke="#9a6a1f" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><line x1="150" y1="190" x2="620" y2="190" stroke="#38761d" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/>
+              <polyline points="150,95 300,190 620,190" fill="none" stroke="#2a2331" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="150" cy="95" r="5" fill="#9a6a1f"/><circle cx="300" cy="190" r="5" fill="#38761d"/>
+              <text x="158" y="86" font-size="16" font-weight="700" fill="#9a6a1f" font-family="Source Serif 4, Georgia, serif">Cs</text>
+              <text x="540" y="180" font-size="16" font-weight="700" fill="#38761d" font-family="Source Serif 4, Georgia, serif">Cb</text></g>
+            <g class="rv" data-at="5.5"><circle cx="165" cy="130" r="3" fill="#1f43bd"/><circle cx="185" cy="160" r="3" fill="#1f43bd"/><circle cx="175" cy="200" r="3" fill="#1f43bd"/><circle cx="210" cy="145" r="3" fill="#1f43bd"/><circle cx="240" cy="205" r="3" fill="#1f43bd"/><circle cx="270" cy="215" r="3" fill="#1f43bd"/><circle cx="360" cy="150" r="3" fill="#1f43bd"/><circle cx="430" cy="120" r="3" fill="#1f43bd"/><circle cx="480" cy="205" r="3" fill="#1f43bd"/><circle cx="560" cy="140" r="3" fill="#1f43bd"/><circle cx="580" cy="210" r="3" fill="#1f43bd"/>
+              <line x1="170" y1="244" x2="610" y2="244" stroke="#38761d" stroke-width="2"/><polygon points="610,244 600,239 600,249" fill="#38761d"/><text x="390" y="258" text-anchor="middle" font-size="13" fill="#38761d" font-family="Source Serif 4, Georgia, serif">las moléculas viajan hacia donde hay menos (difusión)</text></g>
           </svg>
           <div class="fc"><i>Nota.</i> Esquema de elaboración propia, basado en la ecuación de Noyes y Whitney (1897) y el modelo de capa de difusión de Nernst (1904) y Brunner (1904); ver también Dokoumetzidis y Macheras (2006). Cs = concentración de saturación; Cb = concentración en el seno del líquido; h = espesor de la capa de difusión. Perfil lineal y capa uniforme supuestos.</div>
         </div>
@@ -271,18 +284,199 @@ body[data-mode=viewer] #ctl.show{display:flex}
         <h2 class="rv" data-at="0">Cada molécula cruza una capa quieta</h2>
         <div class="formula rv" data-at="8" style="color:var(--orange)">dm/dt = <span class="fr"><span>D · A · (C<sub>s</sub> − C<sub>b</sub>)</span><span>h</span></span></div>
         <div class="chips">
-          <div class="cp w rv" data-at="11">D<b style="font-size:.85em;font-family:'Times New Roman',Tinos,Times,serif">qué tan rápido viajan las moléculas</b></div>
-          <div class="cp o rv" data-at="14">A<b style="font-size:.85em;font-family:'Times New Roman',Tinos,Times,serif">área del cristal: ¡tu integral!</b></div>
-          <div class="cp w rv" data-at="17">Cs − Cb<b style="font-size:.85em;font-family:'Times New Roman',Tinos,Times,serif">empuje: saturado vs. agua del fondo</b></div>
-          <div class="cp g rv" data-at="20">h<b style="font-size:.85em;font-family:'Times New Roman',Tinos,Times,serif">más gruesa = más lento</b></div>
+          <div class="cp w rv" data-at="11">D<b style="font-size:.85em;font-family:var(--body)">qué tan rápido viajan las moléculas</b></div>
+          <div class="cp o rv" data-at="14">A<b style="font-size:.85em;font-family:var(--body)">área del cristal: ¡tu integral!</b></div>
+          <div class="cp w rv" data-at="17">Cs − Cb<b style="font-size:.85em;font-family:var(--body)">empuje: saturado vs. agua del fondo</b></div>
+          <div class="cp g rv" data-at="20">h<b style="font-size:.85em;font-family:var(--body)">más gruesa = más lento</b></div>
         </div>
         <div class="tip rv" data-at="23">Más área, más rápido: por eso el cálculo del área decide el tiempo de disolución.</div>
         
       </div>
     </div></section>
 
+
+    <!-- PASO 1 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">1</div>
+        <div class="kicker rv" data-at="0">Paso 1 de 12 · Datos y dibujo</div>
+        <h2 class="rv" data-at="0.4">Ubica los datos en la elipse</h2>
+        <p class="lead rv" data-at="1">Anotamos lo que nos dan y calculamos c (la distancia focal de la elipse). La necesitaremos al final.</p>
+        <div class="tip rv" data-at="21">Giramos alrededor del eje Y: el radio de cada anillo es la x de la curva.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">a = 100 µm &nbsp;(radio del disco)</div><div class="eq rv" data-at="7.5">b = 25 µm &nbsp;(semi-espesor)</div><div class="eq rv" data-at="12">c = √(a² − b²) = √(10 000 − 625) = √9 375</div>
+        <div class="eq res rv" data-at="16.5">c ≈ 96.82 µm</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 2 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">2</div>
+        <div class="kicker rv" data-at="0">Paso 2 de 12 · Despejar y derivar</div>
+        <h2 class="rv" data-at="0.4">Escribe x en función de y</h2>
+        <p class="lead rv" data-at="1">Como el eje de giro es Y, necesitamos x = g(y). Luego la derivamos con la regla de la cadena.</p>
+        <div class="tip rv" data-at="21">Cuidado: en y = ±b la derivada se va al infinito. El paso 4 lo arregla.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3"><span class="fr"><span>x²</span><span>a²</span></span> = 1 − <span class="fr"><span>y²</span><span>b²</span></span></div><div class="eq rv" data-at="7.5">g(y) = <span class="fr"><span>a</span><span>b</span></span>√(b² − y²) , &nbsp; −b ≤ y ≤ b</div><div class="eq rv" data-at="12">g′(y) = − <span class="fr"><span>a</span><span>b</span></span>·<span class="fr"><span>y</span><span>√(b² − y²)</span></span></div>
+        <div class="eq res rv" data-at="16.5">g · g′ = − <span class="fr"><span>a²y</span><span>b²</span></span></div>
+      </div>
+    </div></section>
+
+    <!-- PASO 3 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">3</div>
+        <div class="kicker rv" data-at="0">Paso 3 de 12 · Plantear la integral</div>
+        <h2 class="rv" data-at="0.4">Suma de anillos = integral</h2>
+        <p class="lead rv" data-at="1">Cada anillo mide 2π·x de largo y ds de ancho. Sumarlos todos es integrar.</p>
+        <div class="tip rv" data-at="21">Por simetría, la mitad de arriba vale lo mismo que la de abajo: por eso 2 × 2π = 4π.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">S = 2π ∫ x ds</div><div class="eq rv" data-at="7.5">ds = √(1 + g′²) dy</div><div class="eq rv" data-at="12">S = 2π ∫<sub>−b</sub><sup>b</sup> g √(1 + g′²) dy</div>
+        <div class="eq res rv" data-at="16.5">S = 4π ∫<sub>0</sub><sup>b</sup> g √(1 + g′²) dy</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 4 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">4</div>
+        <div class="kicker rv" data-at="0">Paso 4 de 12 · El truco de la raíz</div>
+        <h2 class="rv" data-at="0.4">Mete g dentro de la raíz</h2>
+        <p class="lead rv" data-at="1">Si escribimos g√(1+g′²) como una sola raíz, la parte que explotaba en y = ±b se cancela.</p>
+        <div class="tip rv" data-at="21">Usamos que a² − b² = c².</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">g√(1 + g′²) = √(g² + (g·g′)²)</div><div class="eq rv" data-at="7.5">= √(a² − <span class="fr"><span>a²y²</span><span>b²</span></span> + <span class="fr"><span>a⁴y²</span><span>b⁴</span></span>)</div><div class="eq rv" data-at="12">= √(a² + a²y²·<span class="fr"><span>a² − b²</span><span>b⁴</span></span>)</div>
+        <div class="eq res rv" data-at="16.5">= a √(1 + k²y²) , &nbsp; k = <span class="fr"><span>c</span><span>b²</span></span></div>
+      </div>
+    </div></section>
+
+    <!-- PASO 5 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">5</div>
+        <div class="kicker rv" data-at="0">Paso 5 de 12 · Primera sustitución</div>
+        <h2 class="rv" data-at="0.4">Cambia y por u = k·y</h2>
+        <p class="lead rv" data-at="1">Así la raíz queda en la forma más simple posible: √(1 + u²).</p>
+        <div class="tip rv" data-at="21">Ojo con los límites: también cambian.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">S = 4πa ∫<sub>0</sub><sup>b</sup> √(1 + k²y²) dy</div><div class="eq rv" data-at="7.5">u = k·y &nbsp;⇒&nbsp; dy = <span class="fr"><span>du</span><span>k</span></span> = <span class="fr"><span>b²</span><span>c</span></span> du</div><div class="eq rv" data-at="12">y: 0 → b &nbsp;⇒&nbsp; u: 0 → <span class="fr"><span>c</span><span>b</span></span></div>
+        <div class="eq res rv" data-at="16.5">S = <span class="fr"><span>4π a b²</span><span>c</span></span> ∫<sub>0</sub><sup>c/b</sup> √(1 + u²) du</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 6 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">6</div>
+        <div class="kicker rv" data-at="0">Paso 6 de 12 · La integral clave</div>
+        <h2 class="rv" data-at="0.4">La integral clave <span class="m">∫√(1 + u²) du</span></h2>
+        <p class="lead rv" data-at="1">Con u = tanθ la raíz se vuelve secθ y aparece ∫sec³θ, que sale por partes.</p>
+        <div class="tip rv" data-at="21">∫sec³θ es una integral "que vuelve": al hacer partes reaparece y se despeja.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">u = tanθ , &nbsp; du = sec²θ dθ , &nbsp; √(1 + tan²θ) = secθ</div><div class="eq rv" data-at="7.5">∫√(1 + u²) du = ∫ sec³θ dθ</div><div class="eq rv" data-at="12">∫ sec³θ dθ = ½ (secθ tanθ + ln|secθ + tanθ|)</div>
+        <div class="eq res rv" data-at="16.5">∫√(1 + u²) du = <span class="fr"><span>u</span><span>2</span></span>√(1 + u²) + <span class="fr"><span>1</span><span>2</span></span> ln(u + √(1 + u²))</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 7 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">7</div>
+        <div class="kicker rv" data-at="0">Paso 7 de 12 · Evaluar</div>
+        <h2 class="rv" data-at="0.4">Llega a la fórmula general</h2>
+        <p class="lead rv" data-at="1">Reemplazamos los límites. En u = 0 todo vale cero, así que solo cuenta u = c/b.</p>
+        <div class="tip rv" data-at="21">Resultado (a) en forma general: sirve para cualquier esferoide aplastado.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">En u = <span class="fr"><span>c</span><span>b</span></span>: &nbsp; √(1 + <span class="fr"><span>c²</span><span>b²</span></span>) = <span class="fr"><span>√(b² + c²)</span><span>b</span></span> = <span class="fr"><span>a</span><span>b</span></span></div><div class="eq rv" data-at="7.5">S = <span class="fr"><span>4π a b²</span><span>c</span></span> [ <span class="fr"><span>c</span><span>2b</span></span>·<span class="fr"><span>a</span><span>b</span></span> + <span class="fr"><span>1</span><span>2</span></span> ln<span class="fr"><span>a + c</span><span>b</span></span> ]</div>
+        <div class="eq res rv" data-at="16.5">S = 2πa² + <span class="fr"><span>2π a b²</span><span>c</span></span> ln(<span class="fr"><span>a + c</span><span>b</span></span>)</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 8 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">8</div>
+        <div class="kicker rv" data-at="0">Paso 8 de 12 · Con números</div>
+        <h2 class="rv" data-at="0.4">Calcula el área (a)</h2>
+        <p class="lead rv" data-at="1">Ponemos a = 100 µm, b = 25 µm y c = 96.82 µm en la fórmula.</p>
+        <div class="tip rv" data-at="21">Lo comprobamos también con integración numérica: da lo mismo.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">2πa² = 2π(100)² = 62 831.9</div><div class="eq rv" data-at="7.5">ln(<span class="fr"><span>100 + 96.82</span><span>25</span></span>) = ln(7.873) = 2.0634</div><div class="eq rv" data-at="12"><span class="fr"><span>2π(100)(25)²</span><span>96.82</span></span> × 2.0634 = 8 368.8</div>
+        <div class="eq res rv" data-at="16.5">S ≈ 71 200.7 µm² ≈ 7.12×10⁻⁸ m²</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 9 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">9</div>
+        <div class="kicker rv" data-at="0">Paso 9 de 12 · Volumen y masa</div>
+        <h2 class="rv" data-at="0.4">Discos para el volumen (b)</h2>
+        <p class="lead rv" data-at="1">Rebanamos el cristal en discos de radio x y grosor dy.</p>
+        <div class="tip rv" data-at="21">1 µm³ = 10⁻¹⁸ m³.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">V = π ∫<sub>−b</sub><sup>b</sup> x² dy = π<span class="fr"><span>a²</span><span>b²</span></span> ∫<sub>−b</sub><sup>b</sup> (b² − y²) dy</div><div class="eq rv" data-at="7.5">V = <span class="fr"><span>4</span><span>3</span></span>π a² b = <span class="fr"><span>4</span><span>3</span></span>π(100)²(25) ≈ 1 047 198 µm³</div><div class="eq rv" data-at="12">V ≈ 1.047×10⁻¹² m³</div>
+        <div class="eq res rv" data-at="16.5">m = ρV = 1300 × 1.047×10⁻¹² ≈ 1.36 µg</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 10 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">10</div>
+        <div class="kicker rv" data-at="0">Paso 10 de 12 · Noyes–Whitney</div>
+        <h2 class="rv" data-at="0.4">Qué tan rápido se disuelve (c)</h2>
+        <p class="lead rv" data-at="1">Usamos la ecuación de disolución con A = S y el agua del fondo casi limpia (Cb ≈ 0).</p>
+        <div class="tip rv" data-at="21">Unidades: (m²/s)(m²)(kg/m³) ÷ m = kg/s. Recuerda: 0.5 mg/mL = 0.5 kg/m³.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">dm/dt = <span class="fr"><span>D · A · (Cs − Cb)</span><span>h</span></span></div><div class="eq rv" data-at="7.5">dm/dt = <span class="fr"><span>(5×10⁻¹⁰)(7.12×10⁻⁸)(0.5)</span><span>30×10⁻⁶</span></span></div>
+        <div class="eq res rv" data-at="16.5">dm/dt ≈ 5.9×10⁻¹³ kg/s ≈ 0.59 ng/s</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 11 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">11</div>
+        <div class="kicker rv" data-at="0">Paso 11 de 12 · Comparar con la esfera</div>
+        <h2 class="rv" data-at="0.4">La esfera del mismo volumen (d)</h2>
+        <p class="lead rv" data-at="1">Buscamos la esfera que tiene el mismo volumen y comparamos áreas.</p>
+        <div class="tip rv" data-at="21">La esfera es la forma de menor área para un volumen dado: la que más tarda.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3"><span class="fr"><span>4</span><span>3</span></span>πr₀³ = <span class="fr"><span>4</span><span>3</span></span>πa²b &nbsp;⇒&nbsp; r₀ = (a²b)<sup>1/3</sup> = 63.0 µm</div><div class="eq rv" data-at="7.5">S<sub>esfera</sub> = 4πr₀² ≈ 49 870 µm²</div><div class="eq rv" data-at="12">S / S<sub>esfera</sub> = 71 201 / 49 870</div>
+        <div class="eq res rv" data-at="16.5">≈ 1.43 → 43 % más área y 43 % más rápido</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 12 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">12</div>
+        <div class="kicker rv" data-at="0">Paso 12 de 12 · Comprobar los límites</div>
+        <h2 class="rv" data-at="0.4">¿La fórmula tiene sentido? (e)</h2>
+        <p class="lead rv" data-at="1">Una buena fórmula debe dar resultados conocidos en los casos extremos.</p>
+        <div class="tip rv" data-at="21">Más aplastado = más área = disolución más rápida: por eso se muelen los fármacos.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">b = a: &nbsp; c → 0 &nbsp;⇒&nbsp; S → 4πa² &nbsp;(esfera) ✓</div><div class="eq rv" data-at="7.5">b → 0: &nbsp; S → 2πa² &nbsp;(dos discos) ✓</div><div class="eq rv" data-at="12">A volumen fijo, con q = b/a:</div>
+        <div class="eq res rv" data-at="16.5">S / S<sub>esfera</sub> ≈ ½ · q<sup>−2/3</sup> → crece sin parar</div>
+      </div>
+    </div></section>
+
     <!-- 7 DISOLUCIÓN -->
-    <section class="slide"><div class="grid">
+    <section class="slide" data-r="r7"><div class="grid">
       <div class="col">
         <div class="cvw"><canvas id="cv3" aria-label="Cristal y esfera disolviéndose a escala"></canvas></div>
         <div class="chips">
@@ -305,7 +499,7 @@ body[data-mode=viewer] #ctl.show{display:flex}
     </div></section>
 
     <!-- 8 VOLUMEN CONSTANTE -->
-    <section class="slide"><div class="grid">
+    <section class="slide" data-r="r8"><div class="grid">
       <div class="col">
         <svg id="qshape" viewBox="0 0 600 150" role="img" aria-label="Corte del cristal frente a la esfera de igual volumen"></svg>
         <svg id="qchart" viewBox="0 0 600 272" role="img" aria-label="Gráfica de S sobre S esfera contra q"></svg>
@@ -349,12 +543,12 @@ body[data-mode=viewer] #ctl.show{display:flex}
     </div></section>
 
     <!-- 10 VIDEO -->
-    <section class="slide"><div class="vid">
+    <section class="slide" data-video="1"><div class="vid">
       <div class="kicker">Así se ve la integral</div>
       <video id="vid" src="cristal_disolucion.mp4" muted playsinline preload="none" controls></video>
     </div></section>
 
-    <div id="wait"><div class="spin" id="spin"></div><b id="wtitle" style="font-family:'Times New Roman',Tinos,Times,serif;font-size:1.5em">Conectando…</b><span id="wtext" style="color:var(--muted);max-width:34ch">Esperando al expositor.</span><button id="wlocal" type="button" style="display:none">Ver por mi cuenta</button></div>
+    <div id="wait"><div class="spin" id="spin"></div><b id="wtitle" style="font-family:var(--body);font-size:1.5em">Conectando…</b><span id="wtext" style="color:var(--muted);max-width:34ch">Esperando al expositor.</span><button id="wlocal" type="button" style="display:none">Ver por mi cuenta</button></div>
   </main>
 
   <footer class="bottom">
@@ -387,7 +581,7 @@ function ringsArea(a,b,n){var p=ringPts(a,b,n),s=0;for(var i=0;i<n;i++)s+=PI*(p[
 var A0=100;
 
 /* ---------- 3D ---------- */
-var GREEN=[242,115,137],GREEN2=[245,196,92],ORANGE=[92,199,237],PITCH=0.42;
+var GREEN=[168,50,43],GREEN2=[200,150,70],ORANGE=[31,67,189],PITCH=0.42;
 var LV=(function(){var v=[-0.35,0.62,0.7],m=Math.hypot(v[0],v[1],v[2]);return[v[0]/m,v[1]/m,v[2]/m]})();
 function view(P,yaw){var c=Math.cos(yaw),s=Math.sin(yaw),x1=P[0]*c+P[2]*s,z1=-P[0]*s+P[2]*c,cp=Math.cos(PITCH),sp=Math.sin(PITCH);return[x1,P[1]*cp-z1*sp,P[1]*sp+z1*cp]}
 function shade(rgb,k,al){var m=0.16*k,f=0.78+0.22*k;return'rgba('+Math.round((rgb[0]+(255-rgb[0])*m)*f)+','+Math.round((rgb[1]+(255-rgb[1])*m)*f)+','+Math.round((rgb[2]+(255-rgb[2])*m)*f)+','+al+')'}
@@ -420,15 +614,15 @@ function draw3D(canvas,o){
   ctx.lineWidth=0.7;
   polys.forEach(function(p){ctx.beginPath();ctx.moveTo(p.pts[0][0],p.pts[0][1]);for(var i=1;i<4;i++)ctx.lineTo(p.pts[i][0],p.pts[i][1]);ctx.closePath();ctx.fillStyle=p.fill;ctx.fill();ctx.strokeStyle=p.stroke;ctx.stroke()});
   var ext=Math.max(bn,0.22)+0.4,e0=scr(view([0,-ext,0],yaw)),e1=scr(view([0,ext,0],yaw));
-  ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='#8c99a8';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(e0[0],e0[1]);ctx.lineTo(e1[0],e1[1]);ctx.stroke();ctx.restore();
-  ctx.fillStyle='#8c99a8';ctx.font='12px "Times New Roman", Tinos, serif';ctx.fillText('eje de giro',Math.min(e1[0]+6,W-84),e1[1]+4);
+  ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='#5f5464';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(e0[0],e0[1]);ctx.lineTo(e1[0],e1[1]);ctx.stroke();ctx.restore();
+  ctx.fillStyle='#5f5464';ctx.font='12px "Source Serif 4", Georgia, serif';ctx.fillText('eje de giro',Math.min(e1[0]+6,W-84),e1[1]+4);
   if(o.mode==='sweep'){
-    var ph=o.phi*PI/180;ctx.strokeStyle='#f5c45c';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();
+    var ph=o.phi*PI/180;ctx.strokeStyle='#1f43bd';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();
     for(var k2=0;k2<=60;k2++){var s2=scr(view(PP(-PI/2+PI*k2/60,ph,bn),yaw));if(k2)ctx.lineTo(s2[0],s2[1]);else ctx.moveTo(s2[0],s2[1])}
     ctx.stroke();
-    var lab=scr(view(PP(0.9,ph,bn),yaw));ctx.font='600 13px "Times New Roman", Tinos, serif';
+    var lab=scr(view(PP(0.9,ph,bn),yaw));ctx.font='600 13px "Source Serif 4", Georgia, serif';
     var lx=Math.min(lab[0]+10,W-118),ly=Math.max(lab[1]-12,16);
-    ctx.lineWidth=4;ctx.strokeStyle='rgba(11,19,33,.92)';ctx.lineJoin='round';ctx.strokeText('curva generatriz',lx,ly);ctx.fillStyle='#f5c45c';ctx.fillText('curva generatriz',lx,ly);
+    ctx.lineWidth=4;ctx.strokeStyle='rgba(244,236,220,.92)';ctx.lineJoin='round';ctx.strokeText('curva generatriz',lx,ly);ctx.fillStyle='#1f43bd';ctx.fillText('curva generatriz',lx,ly);
   }
 }
 var lastSig={};
@@ -448,7 +642,7 @@ function r3(t){
   var S=Sfull(A0,b),c=Math.sqrt(Math.max(A0*A0-b*b,0)),two=2*PI*A0*A0,sph=4*PI*A0*A0,r0=Math.cbrt(A0*A0*b),Ss=4*PI*r0*r0;
   $('v30').textContent=fm(two,0)+' µm²';$('v31').textContent=fm(S,0)+' µm²';$('v32').textContent=fm(sph,0)+' µm²';
   $('f30').style.width=(two/sph*100)+'%';$('f31').style.width=(S/sph*100)+'%';$('f32').style.width='100%';
-  $('live3').innerHTML=c<1e-3?'b = a → c = 0 → esfera: S = 4πa² = '+fm(sph,0)+' µm²':'c = '+fx(c,2)+' → S = '+fm(2*PI*A0*A0,0)+' + '+fm(2*PI*A0*b*b/c*Math.log((A0+c)/b),0)+' = <b style="color:#f27389">'+fm(S,0)+' µm²</b>';
+  $('live3').innerHTML=c<1e-3?'b = a → c = 0 → esfera: S = 4πa² = '+fm(sph,0)+' µm²':'c = '+fx(c,2)+' → S = '+fm(2*PI*A0*A0,0)+' + '+fm(2*PI*A0*b*b/c*Math.log((A0+c)/b),0)+' = <b style="color:#a8322b">'+fm(S,0)+' µm²</b>';
   var cap=stp(t,[[0,'La curva naranja gira alrededor del eje y va pintando el cristal.'],[8,'Ahora cambiamos el semi-espesor b: de plaqueta fina a esfera.'],[21,'Tu cristal: '+fx((S/Ss-1)*100,0)+' % más área que una esfera del mismo volumen.']]);
   if($('cap3').textContent!==cap)$('cap3').textContent=cap;
 }
@@ -456,9 +650,9 @@ function strip(n,sel,b){
   var p=ringPts(A0,b,n),A=p[sel],B=p[sel+1],xm=(A[0]+B[0])/2,ds=Math.hypot(B[0]-A[0],B[1]-A[1]),len=2*PI*xm,area=len*ds;
   var k=540/(2*PI*A0),w=Math.max(2,len*k),h=Math.max(3,Math.min(46,ds*k)),x0=30,y0=34;
   $('strip').setAttribute('viewBox','0 0 600 '+(y0+h+50));
-  $('strip').innerHTML='<rect x="'+x0+'" y="'+y0+'" width="'+(2*PI*A0*k)+'" height="'+h+'" fill="none" stroke="#233046" stroke-dasharray="4 4"/><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="rgba(242,115,137,.18)" stroke="#f27389" stroke-width="1.5"/>'+
-  '<text x="'+x0+'" y="'+(y0-10)+'" font-size="14" fill="#eef2f8" font-family="Times New Roman, Tinos, Times, serif">Anillo '+(sel+1)+' desenrollado: largo 2π·x = '+fx(len,1)+' µm</text>'+
-  '<text x="'+x0+'" y="'+(y0+h+22)+'" font-size="14" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">ancho ds = '+fx(ds,1)+' µm → área ≈ '+fm(area,0)+' µm²</text>';
+  $('strip').innerHTML='<rect x="'+x0+'" y="'+y0+'" width="'+(2*PI*A0*k)+'" height="'+h+'" fill="none" stroke="rgba(42,35,49,.22)" stroke-dasharray="4 4"/><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="rgba(168,50,43,.18)" stroke="#a8322b" stroke-width="1.5"/>'+
+  '<text x="'+x0+'" y="'+(y0-10)+'" font-size="14" fill="#2a2331" font-family="Source Serif 4, Georgia, serif">Anillo '+(sel+1)+' desenrollado: largo 2π·x = '+fx(len,1)+' µm</text>'+
+  '<text x="'+x0+'" y="'+(y0+h+22)+'" font-size="14" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">ancho ds = '+fx(ds,1)+' µm → área ≈ '+fm(area,0)+' µm²</text>';
 }
 function r4(t){
   var n=stp(t,[[0,5],[6,8],[8.8,10],[11.6,15],[14.4,20],[17.2,30],[20,50],[22.8,100]]);
@@ -471,12 +665,6 @@ function r4(t){
   var key=n+'/'+sel;if(r4.k!==key){r4.k=key;strip(n,sel,b);var ex=Sfull(A0,b),sum=ringsArea(A0,b,n);$('r4sum').textContent=fm(sum,0)+' µm²';$('r4ex').textContent=fm(ex,0)+' µm²';$('r4err').textContent=fx(Math.abs(ex-sum)/ex*100,3)+' %'}
   var cap=stp(t,[[0,'Cada anillo, desenrollado, es casi una tirita de largo 2π·x y ancho ds.'],[6,'Más anillos: la suma se acerca al valor exacto.'],[22.8,'Con infinitos anillos, la suma es la integral.']]);
   if($('cap4').textContent!==cap)$('cap4').textContent=cap;
-}
-function r5(t){
-  var els=document.querySelectorAll('#steps5 .st'),cur=-1;
-  for(var i=0;i<els.length;i++){var on=t>=+els[i].dataset.at;if(on)cur=i}
-  for(var j=0;j<els.length;j++){els[j].classList.toggle('cur',j===cur);}
-  if(cur!==r5.c){r5.c=cur;if(cur>=0&&els[cur].scrollIntoView)els[cur].scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 
 /* ----- disolución ----- */
@@ -492,18 +680,18 @@ function drawDiss(canvas,o){
   var a=o.a,b=o.b,h=o.h,r0=o.r0,s1=o.s1,s2=o.s2;
   var k=(W/4*0.94)/(A0+60),cy=H*0.54,c1=W*0.25,c2=W*0.75;
   function shape(cx,rx,ry,s,col,label,mass){
-    ctx.beginPath();ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle='#4a5668';ctx.lineWidth=1;ctx.ellipse(cx,cy,rx*k,Math.max(ry*k,0.5),0,0,2*PI);ctx.stroke();ctx.restore();
+    ctx.beginPath();ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(42,35,49,.35)';ctx.lineWidth=1;ctx.ellipse(cx,cy,rx*k,Math.max(ry*k,0.5),0,0,2*PI);ctx.stroke();ctx.restore();
     if(s>0.004){
       ctx.beginPath();ctx.ellipse(cx,cy,rx*s*k,Math.max(ry*s*k,0.5),0,0,2*PI);
-      ctx.save();ctx.strokeStyle='rgba(92,199,237,.22)';ctx.lineWidth=2*h*k;ctx.stroke();ctx.restore();
-      ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(238,242,248,.5)';ctx.lineWidth=1.2;ctx.stroke();
+      ctx.save();ctx.strokeStyle='rgba(31,67,189,.22)';ctx.lineWidth=2*h*k;ctx.stroke();ctx.restore();
+      ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(42,35,49,.5)';ctx.lineWidth=1.2;ctx.stroke();
     }
-    ctx.textAlign='center';ctx.fillStyle='#eef2f8';ctx.font='600 '+Math.max(11,W/46)+'px "Times New Roman", Tinos, serif';ctx.fillText(label,cx,H*0.09);
-    ctx.fillStyle='#8c99a8';ctx.font=Math.max(10,W/52)+'px "Times New Roman", Tinos, serif';ctx.fillText(s>0.004?('queda '+Math.round(mass*100)+' %'):'disuelto ✓',cx,H*0.96);ctx.textAlign='left';
+    ctx.textAlign='center';ctx.fillStyle='#2a2331';ctx.font='600 '+Math.max(11,W/46)+'px "Source Serif 4", Georgia, serif';ctx.fillText(label,cx,H*0.09);
+    ctx.fillStyle='#5f5464';ctx.font=Math.max(10,W/52)+'px "Source Serif 4", Georgia, serif';ctx.fillText(s>0.004?('queda '+Math.round(mass*100)+' %'):'disuelto ✓',cx,H*0.96);ctx.textAlign='left';
   }
-  shape(c1,a,b,s1,'rgba(242,115,137,.85)','Tu cristal',s1*s1*s1);
-  shape(c2,r0,r0,s2,'rgba(92,199,237,.85)','Esfera, mismo volumen',s2*s2*s2);
-  if(s1>0.08){var xe=c1+a*s1*k;ctx.strokeStyle='#5cc7ed';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(xe,cy);ctx.lineTo(xe+h*k,cy);ctx.moveTo(xe,cy-5);ctx.lineTo(xe,cy+5);ctx.moveTo(xe+h*k,cy-5);ctx.lineTo(xe+h*k,cy+5);ctx.stroke();ctx.fillStyle='#5cc7ed';ctx.font='700 12px "Times New Roman", Tinos, serif';ctx.textAlign='center';ctx.fillText('h',xe+h*k/2,cy-9);ctx.textAlign='left'}
+  shape(c1,a,b,s1,'rgba(168,50,43,.85)','Tu cristal',s1*s1*s1);
+  shape(c2,r0,r0,s2,'rgba(31,67,189,.85)','Esfera, mismo volumen',s2*s2*s2);
+  if(s1>0.08){var xe=c1+a*s1*k;ctx.strokeStyle='#1f43bd';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(xe,cy);ctx.lineTo(xe+h*k,cy);ctx.moveTo(xe,cy-5);ctx.lineTo(xe,cy+5);ctx.moveTo(xe+h*k,cy-5);ctx.lineTo(xe+h*k,cy+5);ctx.stroke();ctx.fillStyle='#1f43bd';ctx.font='700 12px "Source Serif 4", Georgia, serif';ctx.textAlign='center';ctx.fillText('h',xe+h*k/2,cy-9);ctx.textAlign='left'}
 }
 function r7(t){
   var b,h,f;
@@ -515,8 +703,8 @@ function r7(t){
   if(r7.sig!==sig){r7.sig=sig;drawDiss($('cv3'),{a:A0,b:b,h:h,r0:R.r0,s1:s1,s2:s2});
     $('m1').textContent=Math.round(s1*s1*s1*100)+' %';$('m2').textContent=Math.round(s2*s2*s2*100)+' %';$('tt').textContent=fx(tt/60,0)+' min';
     $('i7b').textContent=fx(b,1);$('i7h').textContent=fx(h,0);
-    $('t7').innerHTML='<tr><td>Área S</td><td class="n"><b style="color:#f27389">'+fm(R.S1*1e12,0)+' µm²</b></td><td class="n">'+fm(R.S2*1e12,0)+' µm²</td></tr>'+
-      '<tr><td>dm/dt inicial</td><td class="n"><b style="color:#f27389">'+fx(R.R1*1e12,3)+' ng/s</b></td><td class="n">'+fx(R.R2*1e12,3)+' ng/s</td></tr>'+
+    $('t7').innerHTML='<tr><td>Área S</td><td class="n"><b style="color:#a8322b">'+fm(R.S1*1e12,0)+' µm²</b></td><td class="n">'+fm(R.S2*1e12,0)+' µm²</td></tr>'+
+      '<tr><td>dm/dt inicial</td><td class="n"><b style="color:#a8322b">'+fx(R.R1*1e12,3)+' ng/s</b></td><td class="n">'+fx(R.R2*1e12,3)+' ng/s</td></tr>'+
       '<tr><td>Tiempo total T</td><td class="n"><b>'+fx(R.T1/60,0)+' min</b></td><td class="n">'+fx(R.T2/60,0)+' min</td></tr>';
     $('b7').textContent=fx(R.S1/R.S2,2)+'×';}
   $('c7b').classList.toggle('act',t>=14&&t<22.5);$('c7h').classList.toggle('act',t>=22.5);
@@ -534,26 +722,24 @@ function r8(t){
   $('s8').value=v;$('v8q').textContent=fx(q,3);
   $('q8ab').textContent=fx(a,1)+' / '+fx(b,1)+' µm';$('q8r').textContent=fx(rt,2)+'×';$('q8v').textContent=rt>=1.005?('+'+fx((rt-1)*100,0)+' %'):'igual';
   var k=0.55,cx=300,cy=75;
-  $('qshape').innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R0*k)+'" fill="none" stroke="#8c99a8" stroke-dasharray="5 4" stroke-width="1.5"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(a*k)+'" ry="'+Math.max(b*k,0.8)+'" fill="rgba(242,115,137,.8)" stroke="#f27389" stroke-width="1.5"/><text x="12" y="20" font-size="13" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">Corte del cristal (rosado) frente a la esfera de igual volumen (punteada)</text>';
+  $('qshape').innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R0*k)+'" fill="none" stroke="#5f5464" stroke-dasharray="5 4" stroke-width="1.5"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(a*k)+'" ry="'+Math.max(b*k,0.8)+'" fill="rgba(168,50,43,.8)" stroke="#a8322b" stroke-width="1.5"/><text x="12" y="20" font-size="13" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">Corte del cristal (rojo) frente a la esfera de igual volumen (punteada)</text>';
   var x0=50,x1=580,y0=225,y1=20,YM=7;
   function X(qq){return x0+(-Math.log10(qq)/1.699)*(x1-x0)}function Y(r){return y0-(r/YM)*(y0-y1)}
-  var g='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="#8c99a8"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="#8c99a8"/>';
-  for(var yy=1;yy<=7;yy++)g+='<line x1="'+x0+'" y1="'+Y(yy)+'" x2="'+x1+'" y2="'+Y(yy)+'" stroke="#233046"/><text x="'+(x0-8)+'" y="'+(Y(yy)+4)+'" text-anchor="end" font-size="14" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">'+yy+'</text>';
-  [1,0.5,0.25,0.1,0.05,0.02].forEach(function(qq){g+='<line x1="'+X(qq)+'" y1="'+y0+'" x2="'+X(qq)+'" y2="'+(y0+5)+'" stroke="#8c99a8"/><text x="'+X(qq)+'" y="'+(y0+18)+'" text-anchor="middle" font-size="14" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">'+qq+'</text>'});
+  var g='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="#5f5464"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="#5f5464"/>';
+  for(var yy=1;yy<=7;yy++)g+='<line x1="'+x0+'" y1="'+Y(yy)+'" x2="'+x1+'" y2="'+Y(yy)+'" stroke="rgba(42,35,49,.22)"/><text x="'+(x0-8)+'" y="'+(Y(yy)+4)+'" text-anchor="end" font-size="14" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">'+yy+'</text>';
+  [1,0.5,0.25,0.1,0.05,0.02].forEach(function(qq){g+='<line x1="'+X(qq)+'" y1="'+y0+'" x2="'+X(qq)+'" y2="'+(y0+5)+'" stroke="#5f5464"/><text x="'+X(qq)+'" y="'+(y0+18)+'" text-anchor="middle" font-size="14" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">'+qq+'</text>'});
   var pts=[];for(var i=0;i<=120;i++){var qq=Math.pow(10,-1.699*i/120);pts.push(X(qq).toFixed(1)+','+Y(ratioQ(qq)).toFixed(1))}
-  g+='<line x1="'+x0+'" y1="'+Y(1)+'" x2="'+x1+'" y2="'+Y(1)+'" stroke="#5cc7ed" stroke-dasharray="5 4"/><text x="'+(x1-4)+'" y="'+(Y(1)-6)+'" text-anchor="end" font-size="14" fill="#5cc7ed" font-family="Times New Roman, Tinos, Times, serif">esfera = 1</text>';
-  g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#eef2f8" stroke-width="2.5"/><circle cx="'+X(q)+'" cy="'+Y(rt)+'" r="6" fill="#f27389" stroke="#0b1321" stroke-width="2"/>';
-  g+='<text x="'+((x0+x1)/2)+'" y="264" text-anchor="middle" font-size="14" fill="#8c99a8" font-family="Times New Roman, Tinos, Times, serif">q = b/a (más aplastado →)</text>';
+  g+='<line x1="'+x0+'" y1="'+Y(1)+'" x2="'+x1+'" y2="'+Y(1)+'" stroke="#1f43bd" stroke-dasharray="5 4"/><text x="'+(x1-4)+'" y="'+(Y(1)-6)+'" text-anchor="end" font-size="14" fill="#1f43bd" font-family="Source Serif 4, Georgia, serif">esfera = 1</text>';
+  g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#2a2331" stroke-width="2.5"/><circle cx="'+X(q)+'" cy="'+Y(rt)+'" r="6" fill="#a8322b" stroke="#f4ecdc" stroke-width="2"/>';
+  g+='<text x="'+((x0+x1)/2)+'" y="264" text-anchor="middle" font-size="14" fill="#5f5464" font-family="Source Serif 4, Georgia, serif">q = b/a (más aplastado →)</text>';
   $('qchart').innerHTML=g;
   var cap=q>0.97?'q = 1: la esfera, la forma de menor área para ese volumen.':(q<0.07?'Plaqueta fina: '+fx(rt,1)+' veces el área de la esfera. Por eso se muelen los fármacos.':'Aplastar el cristal sin cambiar su volumen hace crecer el área.');
   if($('cap8').textContent!==cap)$('cap8').textContent=cap;
 }
 var vid=$('vid');
-var SL=[
- {dur:CFG.dur},{dur:CFG.dur},{dur:CFG.dur,render:r3},{dur:CFG.dur,render:r4},{dur:CFG.dur,render:r5},{dur:CFG.dur},{dur:CFG.dur,render:r7},{dur:CFG.dur,render:r8},{dur:CFG.dur},
- {dur:1e9,video:true}
-];
 var slides=[].slice.call(document.querySelectorAll('#stage .slide'));
+var RF={r3:r3,r4:r4,r7:r7,r8:r8};
+var SL=slides.map(function(s){return s.dataset.video?{dur:1e9,video:true}:{dur:CFG.dur,render:RF[s.dataset.r]}});
 slides.forEach(function(s){[].forEach.call(s.querySelectorAll('[data-at]'),function(e){e.classList.add('rv')})});
 
 /* ---------- reloj / estado ---------- */
@@ -561,7 +747,7 @@ var S={i:0,base:0,anchor:performance.now(),paused:true,started:false};
 function elapsed(){return S.paused?S.base:S.base+(performance.now()-S.anchor)/1000}
 function enter(i){
   slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
-  lastSig={};r4.k=null;r5.c=-2;r7.sig=null;r8.v=null;
+  lastSig={};r4.k=null;r7.sig=null;r8.v=null;
   $('counter').style.display='';$('counter').textContent=(i+1)+' / '+SL.length;
   if(i===SL.length-2&&vid){try{vid.preload='auto';vid.load()}catch(e){}}
   if(!SL[i].video&&vid){try{vid.pause()}catch(e){}}
