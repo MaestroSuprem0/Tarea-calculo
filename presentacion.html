@@ -132,24 +132,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 h1,h2{font-family:var(--display);font-weight:400;letter-spacing:0}
 h1{font-size:clamp(2.1rem,5vw,4rem)}
 h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
-.kicker{font-family:var(--body);font-variant:small-caps;text-transform:none!important;letter-spacing:.1em;font-weight:600;font-size:.92em}
-.brand{font-family:var(--body);font-variant:small-caps;text-transform:none;letter-spacing:.1em;font-weight:600}
+.kicker{font-family:var(--sc);text-transform:none!important;letter-spacing:.12em;font-weight:400;font-size:.9em}
+.brand{font-family:var(--sc);text-transform:none;letter-spacing:.12em;font-weight:400}
 .top,.bottom{background:rgba(226,211,184,.75)}
 .formula,.cvw,.cv,.figbox,.qrcard,.live2,.inp{box-shadow:0 2px 0 rgba(42,35,49,.08)}
 .cv,.cvw{background:#f4ecdc}
 .formula{font-family:var(--body)}
 .tip{border-radius:2px}
-.pnum{font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(4rem,9vw,7.5rem);line-height:.85;color:var(--yel)}
+.pnum{font-family:var(--display);font-size:clamp(4rem,9vw,7.5rem);line-height:.85;color:var(--yel)}
 .paso .lead{color:var(--fg);font-size:1.15em;max-width:40ch;line-height:1.5}
 .eqs{gap:clamp(10px,1.4vw,16px)}
 .eq{font-family:var(--body);font-size:clamp(1.05rem,1.9vw,1.5rem);background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:.55em .9em;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 0 rgba(42,35,49,.08)}
 .eq.res{border:1.5px solid var(--orange);border-left:6px solid var(--orange);color:var(--orange);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.75rem)}
 .eq .fr{font-size:.9em}
 #ctl button{border-color:var(--fg)}
-@media (max-width:860px),(orientation:portrait){.pnum{font-size:3.2rem}}
-.m{font-family:var(--body);font-size:.8em;white-space:nowrap}
-.paso .grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
-@media (max-width:860px),(orientation:portrait){.paso .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px),(orientation:portrait){.pnum{font-size:3.2rem}.eq{white-space:normal}}
+.eq.res{white-space:normal}
 </style>
 </head>
 <body data-mode="viewer">
@@ -299,7 +297,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">1</div>
-        <div class="kicker rv" data-at="0">Paso 1 de 12 · Datos y dibujo</div>
+        <div class="kicker rv" data-at="0">Paso 1 de 19 · Datos y dibujo</div>
         <h2 class="rv" data-at="0.4">Ubica los datos en la elipse</h2>
         <p class="lead rv" data-at="1">Anotamos lo que nos dan y calculamos c (la distancia focal de la elipse). La necesitaremos al final.</p>
         <div class="tip rv" data-at="21">Giramos alrededor del eje Y: el radio de cada anillo es la x de la curva.</div>
@@ -314,7 +312,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">2</div>
-        <div class="kicker rv" data-at="0">Paso 2 de 12 · Despejar y derivar</div>
+        <div class="kicker rv" data-at="0">Paso 2 de 19 · Despejar y derivar</div>
         <h2 class="rv" data-at="0.4">Escribe x en función de y</h2>
         <p class="lead rv" data-at="1">Como el eje de giro es Y, necesitamos x = g(y). Luego la derivamos con la regla de la cadena.</p>
         <div class="tip rv" data-at="21">Cuidado: en y = ±b la derivada se va al infinito. El paso 4 lo arregla.</div>
@@ -329,7 +327,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">3</div>
-        <div class="kicker rv" data-at="0">Paso 3 de 12 · Plantear la integral</div>
+        <div class="kicker rv" data-at="0">Paso 3 de 19 · Plantear la integral</div>
         <h2 class="rv" data-at="0.4">Suma de anillos = integral</h2>
         <p class="lead rv" data-at="1">Cada anillo mide 2π·x de largo y ds de ancho. Sumarlos todos es integrar.</p>
         <div class="tip rv" data-at="21">Por simetría, la mitad de arriba vale lo mismo que la de abajo: por eso 2 × 2π = 4π.</div>
@@ -344,7 +342,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">4</div>
-        <div class="kicker rv" data-at="0">Paso 4 de 12 · El truco de la raíz</div>
+        <div class="kicker rv" data-at="0">Paso 4 de 19 · El truco de la raíz</div>
         <h2 class="rv" data-at="0.4">Mete g dentro de la raíz</h2>
         <p class="lead rv" data-at="1">Si escribimos g√(1+g′²) como una sola raíz, la parte que explotaba en y = ±b se cancela.</p>
         <div class="tip rv" data-at="21">Usamos que a² − b² = c².</div>
@@ -359,7 +357,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">5</div>
-        <div class="kicker rv" data-at="0">Paso 5 de 12 · Primera sustitución</div>
+        <div class="kicker rv" data-at="0">Paso 5 de 19 · Primera sustitución</div>
         <h2 class="rv" data-at="0.4">Cambia y por u = k·y</h2>
         <p class="lead rv" data-at="1">Así la raíz queda en la forma más simple posible: √(1 + u²).</p>
         <div class="tip rv" data-at="21">Ojo con los límites: también cambian.</div>
@@ -374,8 +372,8 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">6</div>
-        <div class="kicker rv" data-at="0">Paso 6 de 12 · La integral clave</div>
-        <h2 class="rv" data-at="0.4">La integral clave <span class="m">∫√(1 + u²) du</span></h2>
+        <div class="kicker rv" data-at="0">Paso 6 de 19 · La integral clave</div>
+        <h2 class="rv" data-at="0.4">∫√(1 + u²) du con u = tanθ</h2>
         <p class="lead rv" data-at="1">Con u = tanθ la raíz se vuelve secθ y aparece ∫sec³θ, que sale por partes.</p>
         <div class="tip rv" data-at="21">∫sec³θ es una integral "que vuelve": al hacer partes reaparece y se despeja.</div>
       </div>
@@ -389,7 +387,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">7</div>
-        <div class="kicker rv" data-at="0">Paso 7 de 12 · Evaluar</div>
+        <div class="kicker rv" data-at="0">Paso 7 de 19 · Evaluar</div>
         <h2 class="rv" data-at="0.4">Llega a la fórmula general</h2>
         <p class="lead rv" data-at="1">Reemplazamos los límites. En u = 0 todo vale cero, así que solo cuenta u = c/b.</p>
         <div class="tip rv" data-at="21">Resultado (a) en forma general: sirve para cualquier esferoide aplastado.</div>
@@ -404,7 +402,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">8</div>
-        <div class="kicker rv" data-at="0">Paso 8 de 12 · Con números</div>
+        <div class="kicker rv" data-at="0">Paso 8 de 19 · Con números</div>
         <h2 class="rv" data-at="0.4">Calcula el área (a)</h2>
         <p class="lead rv" data-at="1">Ponemos a = 100 µm, b = 25 µm y c = 96.82 µm en la fórmula.</p>
         <div class="tip rv" data-at="21">Lo comprobamos también con integración numérica: da lo mismo.</div>
@@ -419,7 +417,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">9</div>
-        <div class="kicker rv" data-at="0">Paso 9 de 12 · Volumen y masa</div>
+        <div class="kicker rv" data-at="0">Paso 9 de 19 · Volumen y masa</div>
         <h2 class="rv" data-at="0.4">Discos para el volumen (b)</h2>
         <p class="lead rv" data-at="1">Rebanamos el cristal en discos de radio x y grosor dy.</p>
         <div class="tip rv" data-at="21">1 µm³ = 10⁻¹⁸ m³.</div>
@@ -434,7 +432,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">10</div>
-        <div class="kicker rv" data-at="0">Paso 10 de 12 · Noyes–Whitney</div>
+        <div class="kicker rv" data-at="0">Paso 10 de 19 · Noyes–Whitney</div>
         <h2 class="rv" data-at="0.4">Qué tan rápido se disuelve (c)</h2>
         <p class="lead rv" data-at="1">Usamos la ecuación de disolución con A = S y el agua del fondo casi limpia (Cb ≈ 0).</p>
         <div class="tip rv" data-at="21">Unidades: (m²/s)(m²)(kg/m³) ÷ m = kg/s. Recuerda: 0.5 mg/mL = 0.5 kg/m³.</div>
@@ -449,14 +447,14 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">11</div>
-        <div class="kicker rv" data-at="0">Paso 11 de 12 · Comparar con la esfera</div>
+        <div class="kicker rv" data-at="0">Paso 11 de 19 · Igualar volúmenes</div>
         <h2 class="rv" data-at="0.4">La esfera del mismo volumen (d)</h2>
-        <p class="lead rv" data-at="1">Buscamos la esfera que tiene el mismo volumen y comparamos áreas.</p>
-        <div class="tip rv" data-at="21">La esfera es la forma de menor área para un volumen dado: la que más tarda.</div>
+        <p class="lead rv" data-at="1">Para comparar con justicia, buscamos la esfera que tenga exactamente el mismo volumen que el cristal.</p>
+        <div class="tip rv" data-at="21">Cancelamos 4/3 y π en ambos lados: solo queda r₀³ = a²b.</div>
       </div>
       <div class="col eqs">
-        <div class="eq rv" data-at="3"><span class="fr"><span>4</span><span>3</span></span>πr₀³ = <span class="fr"><span>4</span><span>3</span></span>πa²b &nbsp;⇒&nbsp; r₀ = (a²b)<sup>1/3</sup> = 63.0 µm</div><div class="eq rv" data-at="7.5">S<sub>esfera</sub> = 4πr₀² ≈ 49 870 µm²</div><div class="eq rv" data-at="12">S / S<sub>esfera</sub> = 71 201 / 49 870</div>
-        <div class="eq res rv" data-at="16.5">≈ 1.43 → 43 % más área y 43 % más rápido</div>
+        <div class="eq rv" data-at="3">V<sub>esfera</sub> = V<sub>cristal</sub></div><div class="eq rv" data-at="7.5"><span class="fr"><span>4</span><span>3</span></span>πr₀³ = <span class="fr"><span>4</span><span>3</span></span>πa²b</div><div class="eq rv" data-at="12">r₀³ = a²b = (100)²(25) = 250 000</div>
+        <div class="eq res rv" data-at="16.5">r₀ = ∛250 000 ≈ 63.0 µm</div>
       </div>
     </div></section>
 
@@ -464,14 +462,119 @@ h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
     <section class="slide paso"><div class="grid">
       <div class="col">
         <div class="pnum rv" data-at="0">12</div>
-        <div class="kicker rv" data-at="0">Paso 12 de 12 · Comprobar los límites</div>
-        <h2 class="rv" data-at="0.4">¿La fórmula tiene sentido? (e)</h2>
-        <p class="lead rv" data-at="1">Una buena fórmula debe dar resultados conocidos en los casos extremos.</p>
-        <div class="tip rv" data-at="21">Más aplastado = más área = disolución más rápida: por eso se muelen los fármacos.</div>
+        <div class="kicker rv" data-at="0">Paso 12 de 19 · Área de la esfera</div>
+        <h2 class="rv" data-at="0.4">Calcula el área de la esfera (d)</h2>
+        <p class="lead rv" data-at="1">Para una esfera ya conocemos la fórmula: 4πr².</p>
+        <div class="tip rv" data-at="21">Con r₀ = 62.996 sale 49 869.7 µm².</div>
       </div>
       <div class="col eqs">
-        <div class="eq rv" data-at="3">b = a: &nbsp; c → 0 &nbsp;⇒&nbsp; S → 4πa² &nbsp;(esfera) ✓</div><div class="eq rv" data-at="7.5">b → 0: &nbsp; S → 2πa² &nbsp;(dos discos) ✓</div><div class="eq rv" data-at="12">A volumen fijo, con q = b/a:</div>
-        <div class="eq res rv" data-at="16.5">S / S<sub>esfera</sub> ≈ ½ · q<sup>−2/3</sup> → crece sin parar</div>
+        <div class="eq rv" data-at="3">S<sub>esf</sub> = 4π r₀²</div><div class="eq rv" data-at="7.5">r₀² = (63.0)² ≈ 3 968.5</div><div class="eq rv" data-at="12">S<sub>esf</sub> = 4π (3 968.5)</div>
+        <div class="eq res rv" data-at="16.5">S<sub>esf</sub> ≈ 49 870 µm² ≈ 4.99×10⁻⁸ m²</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 13 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">13</div>
+        <div class="kicker rv" data-at="0">Paso 13 de 19 · Comparar áreas</div>
+        <h2 class="rv" data-at="0.4">¿Cuánta más área tiene el cristal? (d)</h2>
+        <p class="lead rv" data-at="1">Dividimos el área del cristal (paso 8) entre la de la esfera.</p>
+        <div class="tip rv" data-at="21">Mismo volumen, misma masa, pero la lenteja expone más superficie.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">S<sub>cristal</sub> / S<sub>esf</sub> = 71 200.7 / 49 869.7</div><div class="eq rv" data-at="7.5">= 1.428</div><div class="eq rv" data-at="12">(1.428 − 1) × 100 = 42.8 %</div>
+        <div class="eq res rv" data-at="16.5">El cristal tiene ≈ 43 % más área</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 14 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">14</div>
+        <div class="kicker rv" data-at="0">Paso 14 de 19 · Comparar velocidades</div>
+        <h2 class="rv" data-at="0.4">¿Quién se disuelve más rápido? (d)</h2>
+        <p class="lead rv" data-at="1">D, Cs, Cb y h son los mismos. Lo único que cambia es el área, así que dm/dt cambia en la misma proporción.</p>
+        <div class="tip rv" data-at="21">La esfera es la forma de menor área para un volumen dado: la que más tarda.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">dm/dt<sub>esf</sub> = <span class="fr"><span>(5×10⁻¹⁰)(4.99×10⁻⁸)(0.5)</span><span>30×10⁻⁶</span></span></div><div class="eq rv" data-at="7.5">= 4.16×10⁻¹³ kg/s = 0.416 ng/s</div><div class="eq rv" data-at="12">Cristal: 0.593 ng/s &nbsp;→&nbsp; 0.593 / 0.416 = 1.43</div>
+        <div class="eq res rv" data-at="16.5">El cristal se disuelve ≈ 43 % más rápido</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 15 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">15</div>
+        <div class="kicker rv" data-at="0">Paso 15 de 19 · Aplastar sin cambiar V</div>
+        <h2 class="rv" data-at="0.4">Define el aplastamiento q (e)</h2>
+        <p class="lead rv" data-at="1">Medimos qué tan aplastado está con q = b/a. Si q = 1 es una esfera; si q → 0 es una lámina muy delgada. El volumen se mantiene igual al de la esfera de radio r₀.</p>
+        <div class="tip rv" data-at="21">Tu cristal tiene q = 25/100 = 0.25.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">q = b/a &nbsp;(q = 1 esfera · q → 0 lámina)</div><div class="eq rv" data-at="7.5">V fijo: a²b = r₀³ &nbsp;⇒&nbsp; a³q = r₀³</div><div class="eq rv" data-at="12">a = r₀ q<sup>−1/3</sup> , &nbsp; b = q·a = r₀ q<sup>2/3</sup></div>
+        <div class="eq res rv" data-at="16.5">Al bajar q: a crece y b se achica</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 16 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">16</div>
+        <div class="kicker rv" data-at="0">Paso 16 de 19 · Área en función de q</div>
+        <h2 class="rv" data-at="0.4">Reescribe S solo con a y q (e)</h2>
+        <p class="lead rv" data-at="1">Como b = qa, entonces c = a√(1 − q²). Lo reemplazamos en la fórmula del paso 7.</p>
+        <div class="tip rv" data-at="21">B(q) = 1 + q² / √(1 − q²) · ln[ (1 + √(1 − q²)) / q ]  &nbsp;(el corchete del paso 7, escrito con q).</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">c = √(a² − q²a²) = a√(1 − q²)</div><div class="eq rv" data-at="7.5"><span class="fr"><span>a b²</span><span>c</span></span> = <span class="fr"><span>a²q²</span><span>√(1 − q²)</span></span></div><div class="eq rv" data-at="12"><span class="fr"><span>a + c</span><span>b</span></span> = <span class="fr"><span>1 + √(1 − q²)</span><span>q</span></span></div>
+        <div class="eq res rv" data-at="16.5">S = 2πa² · B(q)</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 17 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">17</div>
+        <div class="kicker rv" data-at="0">Paso 17 de 19 · Dividir entre la esfera</div>
+        <h2 class="rv" data-at="0.4">Compara con la esfera para cualquier q (e)</h2>
+        <p class="lead rv" data-at="1">Dividimos entre S_esf = 4πr₀² y usamos a² = r₀² q^(−2/3), que sale de a = r₀ q^(−1/3).</p>
+        <div class="tip rv" data-at="21">El 1.428 coincide con el resultado del paso (d): la fórmula funciona.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">S / S<sub>esf</sub> = <span class="fr"><span>2πa²·B(q)</span><span>4πr₀²</span></span></div><div class="eq rv" data-at="7.5">a² = r₀² q<sup>−2/3</sup> &nbsp;⇒&nbsp; r₀² y π se cancelan</div><div class="eq rv" data-at="12">Prueba con q = 0.25: &nbsp; ½ (2.520)(1.133) = 1.428 ✓</div>
+        <div class="eq res rv" data-at="16.5">S / S<sub>esf</sub> = ½ q<sup>−2/3</sup> · B(q)</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 18 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">18</div>
+        <div class="kicker rv" data-at="0">Paso 18 de 19 · Tabla de valores</div>
+        <h2 class="rv" data-at="0.4">Cómo crece el área al aplastar (e)</h2>
+        <p class="lead rv" data-at="1">Evaluamos la fórmula para varios valores de q.</p>
+        <div class="tip rv" data-at="21">Con q = 0.05 el cristal expone casi 4 veces el área de la esfera.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">q = 1 (esfera): &nbsp; S / S<sub>esf</sub> = 1.00</div><div class="eq rv" data-at="7.5">q = 0.50: &nbsp; 1.10 &nbsp;·&nbsp; q = 0.25 (tu cristal): &nbsp; 1.43</div><div class="eq rv" data-at="12">q = 0.10: &nbsp; 2.39 &nbsp;·&nbsp; q = 0.05: &nbsp; 3.72</div>
+        <div class="eq res rv" data-at="16.5">Cada vez que aplastas, el área sube</div>
+      </div>
+    </div></section>
+
+    <!-- PASO 19 -->
+    <section class="slide paso"><div class="grid">
+      <div class="col">
+        <div class="pnum rv" data-at="0">19</div>
+        <div class="kicker rv" data-at="0">Paso 19 de 19 · Límites y conclusión</div>
+        <h2 class="rv" data-at="0.4">¿Y si lo aplastamos al extremo? (e)</h2>
+        <p class="lead rv" data-at="1">Revisamos los dos casos extremos y sacamos la conclusión.</p>
+        <div class="tip rv" data-at="21">Con B → 1, S → 2πa² (dos discos), que crece sin parar. Por eso se muelen los fármacos poco solubles: dm/dt ∝ S.</div>
+      </div>
+      <div class="col eqs">
+        <div class="eq rv" data-at="3">q → 1 (b = a): &nbsp; B → 2 &nbsp;⇒&nbsp; S / S<sub>esf</sub> → 1 ✓</div><div class="eq rv" data-at="7.5">q → 0: &nbsp; q² ln(1/q) → 0 &nbsp;⇒&nbsp; B → 1</div><div class="eq rv" data-at="12">S / S<sub>esf</sub> ≈ ½ q<sup>−2/3</sup> → ∞</div>
+        <div class="eq res rv" data-at="16.5">Más aplastado = más área = más rápido</div>
       </div>
     </div></section>
 
